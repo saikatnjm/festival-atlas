@@ -7,8 +7,11 @@ import type { Lang } from "@/lib/i18n";
 import { loadState, saveState } from "@/lib/persist";
 import { bingoTier, countLines, shuffleSeeded } from "@/lib/play-logic";
 import Bubble from "./Bubble";
-import ResultPanel from "./ResultPanel";
+import dynamic from "next/dynamic";
 import type { PlayStrings } from "./strings";
+
+// Loaded when the result shows: keeps the share/card code out of the first download.
+const ResultPanel = dynamic(() => import("./ResultPanel"));
 
 const CELLS = SIZE * SIZE;
 const emptyCard = () => Array<boolean>(CELLS).fill(false);

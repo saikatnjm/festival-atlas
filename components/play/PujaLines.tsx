@@ -6,9 +6,12 @@ import type { CharId, Mood } from "@/data/play/types";
 import { fmt } from "@/lib/format";
 import type { L, Lang } from "@/lib/i18n";
 import Bubble from "./Bubble";
-import ResultPanel from "./ResultPanel";
+import dynamic from "next/dynamic";
 import Character from "./art/Character";
 import type { PlayStrings } from "./strings";
+
+// Loaded when the result shows: keeps the share/card code out of the first download.
+const ResultPanel = dynamic(() => import("./ResultPanel"));
 
 type Mode = "caption" | "excuse" | "reel";
 const MODES: Mode[] = ["caption", "excuse", "reel"];

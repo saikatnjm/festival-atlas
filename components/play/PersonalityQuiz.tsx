@@ -13,10 +13,13 @@ import { hashString } from "@/lib/profile";
 import { useProfile } from "@/lib/use-profile";
 import { withName } from "./withName";
 import Bubble from "./Bubble";
-import ResultPanel from "./ResultPanel";
+import dynamic from "next/dynamic";
 import Character from "./art/Character";
 import Scene from "./art/Scene";
 import type { PlayStrings } from "./strings";
+
+// Loaded when the result shows: keeps the share/card code out of the first download.
+const ResultPanel = dynamic(() => import("./ResultPanel"));
 
 interface Saved {
   started: boolean;

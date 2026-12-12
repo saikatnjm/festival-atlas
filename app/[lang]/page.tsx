@@ -22,7 +22,7 @@ import { playStrings } from "@/components/play/strings";
 import { events } from "@/data/events/events";
 import { LUNAR_UPCOMING } from "@/data/festivals/lunar-2027";
 import { ARTICLES } from "@/data/blog";
-import { UPCOMING } from "@/data/festivals/upcoming";
+import { UPCOMING, nextUp } from "@/data/festivals/upcoming";
 import { fun } from "@/data/i18n/fun";
 import { REGIONS, regionInfo, ui } from "@/data/local/content";
 import JsonLd, { abs, orgRef } from "@/lib/jsonld";
@@ -43,6 +43,23 @@ function boardNames(lang: Lang): Record<string, BoardName> {
   const out: Record<string, BoardName> = {};
   for (const p of toItems(lang)) out[p.id] = { name: p.name, place: p.area ? `${p.area}, ${cityName(p.city, lang)}` : cityName(p.city, lang), href: p.href };
   return out;
+}
+
+/** Pandal id → name only: the ticker shows nothing else, so it does not get the board's full map. */
+function tickerNames(lang: Lang): Record<string, { name: string }> {
+  const out: Record<string, { name: string }> = {};
+  for (const p of toItems(lang)) out[p.id] = { name: p.name };
+  return out;
+}
+
+/**
+ * Festivals from two days before the build onwards (at most 30), so the prerendered list shows what is
+ * actually coming up and the page does not ship a year of past dates. ComingUp re-picks by the visitor's
+ * own date after mount; the site is rebuilt on every push, far more often than 30 entries run out.
+ */
+function comingItems() {
+  const from = new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10);
+  return nextUp([...UPCOMING, ...LUNAR_UPCOMING].sort((a, b) => a.date.localeCompare(b.date)), from, 30);
 }
 
 /** game slug → result id → title, for the activity ticker. */
@@ -115,7 +132,7 @@ export default async function HomePage({ params }: { params: Promise<Params> }) 
       <section className="home-section" aria-labelledby="home-coming">
         <h2 id="home-coming">{fun.pujas.comingH2[lang]}</h2>
         <p className="section-lead">{fun.pujas.comingLead[lang]}</p>
-        <ComingUp lang={lang} items={[...UPCOMING, ...LUNAR_UPCOMING].sort((a, b) => a.date.localeCompare(b.date))} />
+        <ComingUp lang={lang} items={comingItems()} />
         <p>
           <Link href={withLang(lang, "/calendar-2027")}>{lang === "bn" ? "📅 পুরো ক্যালেন্ডার ২০২৭ →" : "📅 The full 2027 calendar →"}</Link>
         </p>
@@ -170,7 +187,7 @@ export default async function HomePage({ params }: { params: Promise<Params> }) 
       </section>
 
       <LiveBoard lang={lang} names={boardNames(lang)} />
-      <ActivityTicker lang={lang} names={boardNames(lang)} titles={resultTitles(lang)} />
+      <ActivityTicker lang={lang} names={tickerNames(lang)} titles={resultTitles(lang)} />
 
       <section className="home-section" aria-labelledby="home-trend">
         <h2 id="home-trend">{ui.trendH2[lang]}</h2>

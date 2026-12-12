@@ -8,9 +8,12 @@ import type { Lang } from "@/lib/i18n";
 import { NAME_MAX, cleanName } from "@/lib/profile";
 import { useProfile } from "@/lib/use-profile";
 import Bubble from "./Bubble";
-import ResultPanel from "./ResultPanel";
+import dynamic from "next/dynamic";
 import Character from "./art/Character";
 import type { PlayStrings } from "./strings";
+
+// Loaded when the result shows: keeps the share/card code out of the first download.
+const ResultPanel = dynamic(() => import("./ResultPanel"));
 
 /** Query string that fully describes a squad, so a shared link shows recipients the same card. */
 function squadQuery(names: string[], salt: number): string {
