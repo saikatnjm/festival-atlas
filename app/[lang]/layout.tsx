@@ -9,6 +9,7 @@ import { getDict } from "@/data/i18n";
 import { LANGS, OG_LOCALE, isLang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
+import { CONSOLE_SIGNATURE_SCRIPT } from "@/lib/signature";
 import InstallHint from "@/components/InstallHint";
 import Analytics from "@/components/Analytics";
 import JsonLd, { orgLd } from "@/lib/jsonld";
@@ -69,6 +70,8 @@ export default async function LangLayout({ children, params }: { children: React
         <SiteFooter lang={lang} t={t} />
         {org ? <JsonLd data={org} /> : null}
         <InstallHint lang={lang} />
+        {/* The maker's signature in the browser console (lib/signature.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: CONSOLE_SIGNATURE_SCRIPT }} />
         <Analytics />
       </body>
     </html>

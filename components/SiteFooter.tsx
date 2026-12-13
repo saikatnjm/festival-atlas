@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Dict } from "@/data/i18n";
 import { fun } from "@/data/i18n/fun";
 import { withLang, type Lang } from "@/lib/i18n";
+import { AUTHOR } from "@/lib/signature";
 
 const T = {
   explore: { bn: "ঘুরে দেখো", en: "Explore" },
@@ -12,6 +13,7 @@ const T = {
   allGames: { bn: "সব খেলা", en: "All games" },
   map: { bn: "প্যান্ডেল ম্যাপ", en: "Pandal map" },
   language: { bn: "English", en: "বাংলা" },
+  coffee: { bn: "আমাকে এক কাপ কফি খাওয়াও", en: "Buy me a coffee" },
   made: { bn: "সূত্রসহ, বিজ্ঞাপন-ছাড়া, অ্যাকাউন্ট-ছাড়া। কলকাতা ও ঢাকার জন্য ভালোবেসে বানানো।", en: "Sourced, ad-free, no accounts. Made with love for Kolkata and Dhaka." },
 };
 
@@ -84,6 +86,11 @@ export default function SiteFooter({ lang, t }: { lang: Lang; t: Dict }) {
       </div>
       <div className="container footer-bottom">
         <p className="fineprint">{t.footer.mapCredit}</p>
+        <p className="fineprint">
+          <a href={AUTHOR.coffee} target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">☕</span> {T.coffee[lang]}
+          </a>
+        </p>
         <p className="fineprint">© {new Date().getFullYear()} {t.site.name}</p>
       </div>
     </footer>

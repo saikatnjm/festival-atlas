@@ -3,7 +3,11 @@
 Start with `AGENTS.md` (working contract for any model/tool), then this file, newest section first.
 The forward plan lives in `docs/ROADMAP.md` (one pipeline item at a time).
 
-## Blog RSS feeds, nav link, 2 Durga Puja posts (latest, 2026-12-13)
+## Maker's signature (latest, 2026-12-13)
+- `lib/signature.ts` (`AUTHOR`, `CONSOLE_SIGNATURE_SCRIPT`): "Saikat" in ASCII, a sloth, portfolio, GitHub and Buy Me a Coffee links in the browser console, once per page load, inline script in `app/[lang]/layout.tsx` (logs nothing about the visitor, sends nothing). Footer bottom row: "☕ Buy me a coffee / আমাকে এক কাপ কফি খাওয়াও" → buymeacoffee.com/njmsaikat (`components/SiteFooter.tsx`).
+- Tests 57 pass, build, typecheck, smoke all pass (3 new lines); console output checked in a browser.
+
+## Blog RSS feeds, nav link, 2 Durga Puja posts (2026-12-13)
 - **RSS 2.0 feeds** `/en/blog/feed.xml` and `/bn/blog/feed.xml` (`app/[lang]/blog/feed.xml/route.ts`, static, built from `ARTICLES`). `/blog` and every article carry `<link rel="alternate" type="application/rss+xml">` via `withFeed()` (`components/blog/ArticlePage.tsx`); `/blog` shows a visible feed link.
 - **Header nav**: "Blog / ব্লগ" after Pandals (`components/NavLinks.tsx`, `nav.blog` in both dicts). Footer link was already there.
 - **New posts**, both built only from our own sourced data (pandal entries' sources, Drik's Durga Puja 2027 days), no new facts fetched: `kolkata-pandal-hopping-by-area` (north/central/south/east, grouping from the route maker's `STOP_META`, each theme with its own report) and `durga-puja-abroad` (UK, Europe, North America, Australia, Singapore; pending/historical entries labelled). Registered first in `data/blog/index.ts`.
