@@ -7,7 +7,7 @@ import { withLang } from "@/lib/i18n";
 
 interface Props {
   lang: Lang;
-  labels: { home: string; puja: string; play: string; local: string };
+  labels: { home: string; puja: string; play: string; local: string; blog: string };
 }
 
 export default function NavLinks({ lang, labels }: Props) {
@@ -17,6 +17,7 @@ export default function NavLinks({ lang, labels }: Props) {
     { path: "/play", label: labels.play },
     { path: "/local", label: labels.local },
     { path: "/puja", label: labels.puja },
+    { path: "/blog", label: labels.blog },
   ];
   return (
     <ul className="nav-list">

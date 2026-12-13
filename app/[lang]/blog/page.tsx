@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BLOG_TEXT } from "@/components/blog/ArticlePage";
+import { BLOG_TEXT, withFeed } from "@/components/blog/ArticlePage";
 import { ARTICLES } from "@/data/blog";
 import { getDict } from "@/data/i18n";
 import { LANGS, withLang, type L } from "@/lib/i18n";
@@ -27,7 +27,7 @@ const T = {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const lang = langOf((await params).lang);
-  return pageMeta({ lang, title: T.title[lang], description: T.description[lang], path: "/blog" });
+  return withFeed(pageMeta({ lang, title: T.title[lang], description: T.description[lang], path: "/blog" }), lang);
 }
 
 /** Blog index: every article as a card, newest first. */
@@ -57,6 +57,11 @@ export default async function BlogIndex({ params }: { params: Promise<Params> })
       </p>
       <h1>{BLOG_TEXT.name[lang]}</h1>
       <p className="lead">{T.lead[lang]}</p>
+      <p className="blog-feed">
+        <a href={withLang(lang, "/blog/feed.xml")} type="application/rss+xml">
+          📡 {BLOG_TEXT.feed[lang]}
+        </a>
+      </p>
       <ul className="blog-list">
         {ARTICLES.map((a) => (
           <li key={a.slug} className="blog-card">

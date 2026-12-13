@@ -15,7 +15,7 @@ const en = {
     home: "Pujo Guide home",
     me: "Playing as",
   },
-  nav: { home: "Home", puja: "Pandals", play: "Play", local: "Local Puja" },
+  nav: { home: "Home", puja: "Pandals", play: "Play", local: "Local Puja", blog: "Blog" },
   footer: {
     blurb: "A free guide to festival maps, traditions and fun. No sign-up, no accounts.",
     map: "Pandal map",

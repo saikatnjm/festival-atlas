@@ -3,7 +3,14 @@
 Start with `AGENTS.md` (working contract for any model/tool), then this file, newest section first.
 The forward plan lives in `docs/ROADMAP.md` (one pipeline item at a time).
 
-## 10 search-led blog posts + lighter fonts, Next.js patch (latest, 2026-12-12)
+## Blog RSS feeds, nav link, 2 Durga Puja posts (latest, 2026-12-13)
+- **RSS 2.0 feeds** `/en/blog/feed.xml` and `/bn/blog/feed.xml` (`app/[lang]/blog/feed.xml/route.ts`, static, built from `ARTICLES`). `/blog` and every article carry `<link rel="alternate" type="application/rss+xml">` via `withFeed()` (`components/blog/ArticlePage.tsx`); `/blog` shows a visible feed link.
+- **Header nav**: "Blog / ব্লগ" after Pandals (`components/NavLinks.tsx`, `nav.blog` in both dicts). Footer link was already there.
+- **New posts**, both built only from our own sourced data (pandal entries' sources, Drik's Durga Puja 2027 days), no new facts fetched: `kolkata-pandal-hopping-by-area` (north/central/south/east, grouping from the route maker's `STOP_META`, each theme with its own report) and `durga-puja-abroad` (UK, Europe, North America, Australia, Singapore; pending/historical entries labelled). Registered first in `data/blog/index.ts`.
+- Weekly post cadence proposed to the owner (scheduled task → PR for review, not direct publish); not set up yet.
+- Tests: 57 pass, validate OK; build/typecheck/smoke in the scratch copy (see hand-over). 8 new smoke lines.
+
+## 10 search-led blog posts + lighter fonts, Next.js patch (2026-12-12)
 - **Topic choice from real data**: Search Console (28 days to 10 Dec: 7.06K impressions, 65 clicks, avg position 13.3) and Google autocomplete (bn, BD/IN). "<festival> 2027 date" searches already have date pages, so posts target what/where/how/rules/wishes intents and link to those pages instead of competing with them.
 - **New articles** (`data/blog/*.ts`, registered first in `data/blog/index.ts`): Gangasagar Mela 2027, Shakrain (Old Dhaka kites), Joydev Kenduli Mela, Shankhari Bazar Dhaka, Santipur Rash, Nabadwip Shakta Rash, Saraswati Puja mantra and anjali, Saraswati Puja wishes (original wishes, sourced facts only), Shivaratri vrat rules, Katwa Kartik Larai. Drafted by Sonnet agents from fetched sources; hand review removed one weakly sourced paragraph (Scribd) and neutralised the fasting FAQ. No 2027 date is stated unless a fetched page gave it; posts link the date pages. Two sources are on `obeta.ttef.in` (Telegraph group's My Kolkata host).
 - **Fonts**: subset `.woff2` (Bengali + Latin for Baloo) next to the old `.woff` (kept as fallback): 278 KB → 186 KB on Bangla pages. `app/site.css` lists woff2 first.

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ARTICLES } from "@/data/blog";
 import type { Article, ArticleSource } from "@/data/blog/types";
@@ -15,7 +16,17 @@ export const BLOG_TEXT = {
   related: { bn: "আরও দেখো", en: "See also" },
   more: { bn: "আরও গল্প", en: "More stories" },
   updated: { bn: "শেষ যাচাই", en: "Last checked" },
+  feed: { bn: "RSS ফিড: নতুন লেখা এলেই খবর পাও", en: "RSS feed: get new stories as they come out" },
+  feedDescription: {
+    bn: "বাঙালি পুজো-পার্বণের ইতিহাস, রীতি আর ঘোরার গাইড, সূত্রসহ। পুজো গাইডের নতুন লেখা।",
+    en: "History, rituals and visiting guides for Bengali festivals, with sources. New stories from Pujo Guide.",
+  },
 } satisfies Record<string, L>;
+
+/** Adds the language's RSS feed (<link rel="alternate" type="application/rss+xml">) to blog page metadata. */
+export function withFeed(meta: Metadata, lang: Lang): Metadata {
+  return { ...meta, alternates: { ...meta.alternates, types: { "application/rss+xml": withLang(lang, "/blog/feed.xml") } } };
+}
 
 const dateLabel = (iso: string, lang: Lang) => `${fmtDate(iso, lang)} ${num(Number(iso.slice(0, 4)), lang)}`;
 

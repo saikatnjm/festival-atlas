@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ArticlePage from "@/components/blog/ArticlePage";
+import ArticlePage, { withFeed } from "@/components/blog/ArticlePage";
 import { ARTICLES, getArticle } from "@/data/blog";
 import { LANGS } from "@/lib/i18n";
 import { langOf } from "@/lib/route";
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const lang = langOf(l);
   const a = getArticle(slug);
   if (!a) return {};
-  return pageMeta({ lang, title: a.title[lang], description: a.description[lang], path: `/blog/${slug}`, article: { published: a.published, modified: a.updated } });
+  return withFeed(pageMeta({ lang, title: a.title[lang], description: a.description[lang], path: `/blog/${slug}`, article: { published: a.published, modified: a.updated } }), lang);
 }
 
 /** A blog article. */
