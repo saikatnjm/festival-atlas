@@ -3,7 +3,12 @@
 Start with `AGENTS.md` (working contract for any model/tool), then this file, newest section first.
 The forward plan lives in `docs/ROADMAP.md` (one pipeline item at a time).
 
-## Maker's signature (latest, 2026-12-13)
+## Blog: Tusu Parab (latest, 2026-12-14, weekly scheduled post)
+- **`/blog/tusu-parab-festival`** (`data/blog/tusu-parab.ts`, first in `ARTICLES`): what Tusu is, who keeps it (Rarh/Chhota Nagpur, Sylhet tea gardens), Agrahayan-end to Poush Sankranti, dinimai and the wall niche, songs, chaudal and immersion, riverbank fairs (Mukutmanipur), name legends, what is changing. Timely for Poush Sankranti (Fri 15 Jan 2027 on Drik for Kolkata and Dhaka, same as `poush-sankranti-2027.ts`).
+- Sources fetched 14 Dec 2026: Sahapedia (2 essays), Wikipedia, Bankura District "Culture & Heritage", The Financial Express BD (27 Jan 2024), Drik Makar Sankranti 2027 (Kolkata, Dhaka). Dropped: FE's unsourced "1912 language movement" claim; Jharkhand CM page (TLS error). A Sonnet reviewer re-fetched every source; 11 overreaches fixed (evening→night, "pond", "no idol" → "no fixed form", etc.).
+- Tests: validate OK, 57 tests, build, typecheck, smoke (2 new lines) in the scratch copy. **Owner step:** `npm run indexnow` after the deploy.
+
+## Maker's signature (2026-12-13)
 - `lib/signature.ts` (`AUTHOR`, `CONSOLE_SIGNATURE_SCRIPT`): "Saikat" in ASCII, a sloth, portfolio, GitHub and Buy Me a Coffee links in the browser console, once per page load, inline script in `app/[lang]/layout.tsx` (logs nothing about the visitor, sends nothing). Footer bottom row: "☕ Buy me a coffee / আমাকে এক কাপ কফি খাওয়াও" → buymeacoffee.com/njmsaikat (`components/SiteFooter.tsx`).
 - Tests 57 pass, build, typecheck, smoke all pass (3 new lines); console output checked in a browser.
 

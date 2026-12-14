@@ -132,6 +132,8 @@ const pages = [
   ["/bn/blog/kolkata-pandal-hopping-by-area", 200, "কলকাতায় প্যান্ডেল হপিং: এলাকা ধরে গাইড"],
   ["/en/blog/durga-puja-abroad", 200, "Bangiya Sanatan Samaj"],
   ["/bn/blog/durga-puja-abroad", 200, "বিদেশে দুর্গাপুজো: কোথায়, কারা, কবে"],
+  ["/en/blog/tusu-parab-festival", 200, "Tusu Parab: the month-long harvest festival of Poush"],
+  ["/bn/blog/tusu-parab-festival", 200, "টুসু পরব: পৌষ মাস জুড়ে ফসলের উৎসব"],
   ["/en/blog/feed.xml", 200, `<link>${O}/en/blog/durga-puja-abroad</link>`],
   ["/bn/blog/feed.xml", 200, "<language>bn</language>"],
   ["/en/blog", 200, `type="application/rss+xml" href="${O}/en/blog/feed.xml"`],
